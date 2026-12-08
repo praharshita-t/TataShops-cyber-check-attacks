@@ -1,69 +1,96 @@
-# TataShops — Application Security & DAST Laboratory
+# TataShops — Application Security & DAST Testing Lab
 
-**TataShops** is an educational e-commerce web application built for dynamic application security testing (DAST), penetration testing, and vulnerability assessment with **OWASP Zed Attack Proxy (ZAP)** and manual audit techniques.
+TataShops is an educational e-commerce web application designed as a controlled environment for **Dynamic Application Security Testing (DAST)**, penetration testing, and vulnerability assessment.
 
----
+The application intentionally incorporates selected OWASP Top 10 security weaknesses to demonstrate how common web vulnerabilities can be identified, analyzed, and documented using **OWASP ZAP** and manual security testing techniques.
 
-## 🛠️ Technology Stack
+## Technology Stack
 
-* **Frontend:** React 19, Vite, React Router DOM, Custom CSS Design System
-* **Backend:** Node.js, Express.js (REST API)
-* **Database:** SQLite (using `better-sqlite3`)
-* **Authentication:** JSON Web Tokens (JWT) & bcrypt password hashing
+| Component | Technologies |
+|---|---|
+| Frontend | React 19, Vite, React Router DOM, Custom CSS |
+| Backend | Node.js, Express.js, REST APIs |
+| Database | SQLite, better-sqlite3 |
+| Authentication | JWT, bcrypt |
+| Security Testing | OWASP ZAP, Manual Security Auditing |
 
----
+## Security Vulnerabilities Implemented
 
-## 🎯 Configured OWASP Top 10 Security Weaknesses
+The application includes intentionally configured vulnerabilities mapped to four categories of the OWASP Top 10: 2021.
 
-1. **A01:2021 — Broken Access Control (IDOR):**
-   * Target: `GET /api/orders/:id`
-   * Missing ownership check allows authenticated users to view order receipts belonging to other users.
+### 1. A01:2021 — Broken Access Control
 
-2. **A03:2021 — Injection (SQL Injection):**
-   * Target: `GET /api/products/search?q=`
-   * Unparameterized template literal string interpolation in SQLite search queries.
+- **Affected endpoint:** `GET /api/orders/:id`
+- Missing resource-ownership validation allows authenticated users to access order receipts belonging to other users.
+- Demonstrates an Insecure Direct Object Reference (IDOR) vulnerability.
 
-3. **A05:2021 — Security Misconfiguration:**
-   * Wildcard Cross-Origin Resource Sharing (`Access-Control-Allow-Origin: *`).
-   * Verbose internal error stack trace leakage in API error responses.
-   * Server technology fingerprinting (`X-Powered-By: Express`).
+### 2. A03:2021 — Injection
 
-4. **A06:2021 — Vulnerable and Outdated Components:**
-   * Outdated `jsonwebtoken@8.5.1` with documented CVE advisories (CVE-2022-23529 / CVE-2022-23540).
+- **Affected endpoint:** `GET /api/products/search?q=`
+- Unsanitized SQL query construction using template literal interpolation.
+- Demonstrates SQL injection risk in database search operations.
 
----
+### 3. A05:2021 — Security Misconfiguration
 
-## 🚀 Getting Started
+- Wildcard Cross-Origin Resource Sharing (CORS) configuration.
+- Verbose internal error stack traces exposed through API responses.
+- Express technology fingerprinting through the `X-Powered-By` response header.
 
-### 1. Backend Setup (Port 5000)
+### 4. A06:2021 — Vulnerable and Outdated Components
+
+- Uses an outdated `jsonwebtoken@8.5.1` dependency.
+- Includes a dependency with documented security advisories, including CVE-2022-23529 and CVE-2022-23540.
+- Demonstrates the risks associated with vulnerable third-party dependencies.
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js and npm
+- Git
+
+### 1. Backend Setup
+
 ```bash
 cd backend
 npm install
-npm run seed     # Automatically initializes SQLite database & seed data
-npm start        # Starts Express server on http://localhost:5000
+npm run seed
+npm start
 ```
 
-### 2. Frontend Setup (Port 5173)
+Backend runs at `http://localhost:5000`.
+
+### 2. Frontend Setup
+
+Open a separate terminal:
+
 ```bash
 cd frontend
 npm install
-npm run dev      # Starts Vite dev server on http://localhost:5173
+npm run dev
 ```
 
----
+Frontend runs at `http://localhost:5173`.
 
-## 👤 Development Testing Credentials
+## Development Testing Accounts
 
-* **Regular Customer Account:**
-  * **Email:** `user@tatashops.local`
-  * **Password:** `UserLab2026!`
+The following credentials are intended exclusively for local testing.
 
-* **Administrator Account:**
-  * **Email:** `admin@tatashops.local`
-  * **Password:** `AdminLab2026!`
+| Account | Email | Password |
+|---|---|---|
+| Customer | user@tatashops.local | UserLab2026! |
+| Administrator | admin@tatashops.local | AdminLab2026! |
 
----
+## Security Assessment
 
-## 📄 Assessment Documentation
-For complete vulnerability analysis and ZAP findings, refer to:
-* [`OWASP_ZAP_Security_Report.md`](./OWASP_ZAP_Security_Report.md)
+OWASP ZAP scans and manual testing are used to investigate the intentionally introduced vulnerabilities.
+
+Detailed findings, affected endpoints, and assessment evidence are documented in:
+
+**[OWASP ZAP Security Assessment Report](./OWASP_ZAP_Security_Report.md)**
+
+## Project Purpose
+
+TataShops provides a practical environment for understanding web application security, identifying common vulnerabilities, evaluating security configurations, and documenting remediation opportunities.
+
+**Security Notice:** This application intentionally contains vulnerable configurations. It is intended for isolated local security testing and educational use only. Do not expose it to public networks or deploy it as a production application.
